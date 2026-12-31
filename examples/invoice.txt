@@ -1,0 +1,6 @@
+Invoice No: INV-2026-041
+Issued: 1 December 2026
+Due Date: 31/12/2026
+Total: $1,250.00 (includes 10% tax)
+Questions: billing@example.com or https://example.com/invoices
+Call us on +880 1712-345678

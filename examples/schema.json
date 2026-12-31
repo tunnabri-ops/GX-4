@@ -1,0 +1,9 @@
+{
+  "name": "order",
+  "fields": [
+    { "name": "order_id", "type": "regex", "pattern": "ORD-(\\d+)", "group": 1, "required": true },
+    { "name": "status", "type": "dictionary", "values": ["pending", "shipped", "delivered", "cancelled"] },
+    { "name": "amounts", "type": "money", "multiple": true },
+    { "name": "email", "type": "email" }
+  ]
+}
