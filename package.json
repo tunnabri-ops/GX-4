@@ -1,0 +1,15 @@
+{
+  "name": "gx-4",
+  "version": "1.0.0",
+  "description": "Structured extraction with source grounding: every value carries its exact character span. Templates, custom schemas, LLM-output verification, CLI, MCP server and web studio. Zero dependencies.",
+  "main": "src/extract.js",
+  "bin": { "gx4": "bin/cli.js" },
+  "scripts": {
+    "test": "node test/extract.test.js",
+    "start": "node bin/cli.js serve",
+    "demo": "node bin/cli.js demo"
+  },
+  "keywords": ["extraction", "structured-data", "source-grounding", "nlp", "parsing", "mcp", "zero-dependency"],
+  "license": "MIT",
+  "engines": { "node": ">=18" }
+}
