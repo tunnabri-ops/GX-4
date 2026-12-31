@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GX-4 — extraction with source grounding</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>GX-4</h1>
+  <p>Structured extraction where every value points back to its exact span in the source. No model, no API key.</p>
+</header>
+<main>
+  <section class="panel">
+    <div class="row">
+      <label for="template">Template</label>
+      <select id="template"></select>
+      <button id="sample" type="button">Load sample</button>
+      <button id="run" type="button" class="primary">Extract</button>
+    </div>
+    <label for="text">Source text</label>
+    <textarea id="text" rows="12" placeholder="Paste an invoice, job post, meeting notes, support message…"></textarea>
+    <details>
+      <summary>Custom schema (JSON, overrides template)</summary>
+      <textarea id="schema" rows="8" placeholder='{"name":"custom","fields":[{"name":"email","type":"email","required":true}]}'></textarea>
+    </details>
+    <details>
+      <summary>Ground claimed values (JSON from an LLM or another tool)</summary>
+      <textarea id="claims" rows="5" placeholder='[{"field":"total","value":"$1,250.00"}]'></textarea>
+      <button id="ground" type="button">Verify against source</button>
+    </details>
+    <p id="status" role="status"></p>
+  </section>
+  <section class="panel">
+    <h2>Highlighted source</h2>
+    <pre id="highlight">Run an extraction to see spans highlighted here.</pre>
+    <h2>Extractions</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Field</th><th>Value</th><th>Normalised</th><th>Span</th><th>Line:Col</th><th>Conf.</th></tr></thead>
+        <tbody id="rows"><tr><td colspan="6">Nothing yet.</td></tr></tbody>
+      </table>
+    </div>
+    <div class="row">
+      <button id="copy" type="button">Copy JSON</button>
+      <button id="download" type="button">Download JSON</button>
+    </div>
+    <pre id="json" class="json"></pre>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
