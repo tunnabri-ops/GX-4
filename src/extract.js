@@ -163,6 +163,30 @@ const BUILTINS = {
       return matchAll(text, /\d+(?:\.\d+)?\s?%/g, (m) => Number(m[0].replace(/[\s%]/g, '')));
     }
   },
+  duration: {
+    confidence: 0.9,
+    find(text) {
+      const units = {
+        second: ['second', 1 / 60], seconds: ['second', 1 / 60], sec: ['second', 1 / 60], secs: ['second', 1 / 60],
+        minute: ['minute', 1], minutes: ['minute', 1], min: ['minute', 1], mins: ['minute', 1],
+        hour: ['hour', 60], hours: ['hour', 60], hr: ['hour', 60], hrs: ['hour', 60],
+        day: ['day', 1440], days: ['day', 1440],
+        week: ['week', 10080], weeks: ['week', 10080]
+      };
+      const out = [];
+      const re = /(?<![\w.])(\d+(?:\.\d+)?)\s*(seconds?|secs?|minutes?|mins?|hours?|hrs?|days?|weeks?)\b/gi;
+      let m;
+      while ((m = re.exec(text)) !== null) {
+        const [unit, perMinute] = units[m[2].toLowerCase()];
+        const amount = Number(m[1]);
+        out.push({
+          value: m[0], start: m.index, end: m.index + m[0].length,
+          normalized: { amount, unit, minutes: Math.round(amount * perMinute * 100) / 100 }
+        });
+      }
+      return out;
+    }
+  },
   number: {
     confidence: 0.7,
     find(text) {

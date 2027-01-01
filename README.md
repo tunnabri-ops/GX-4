@@ -18,7 +18,7 @@ node bin/cli.js demo
 node bin/cli.js extract examples/invoice.txt --template invoice
 node bin/cli.js extract examples/invoice.txt --template invoice --format csv
 node bin/cli.js serve            # web studio at http://127.0.0.1:4174/
-npm test                         # 21 tests
+npm test                         # 24 tests
 ```
 
 Example output (trimmed):
@@ -75,8 +75,8 @@ claim overlapping spans, the earlier field wins.
 }
 ```
 
-Field types (16): `email`, `url`, `phone`, `date`, `time`, `money`,
-`percent`, `number`, `ip`, `uuid`, `hashtag`, `mention`, `quoted`, plus
+Field types (17): `email`, `url`, `phone`, `date`, `time`, `money`,
+`percent`, `duration` (normalised to minutes), `number`, `ip`, `uuid`, `hashtag`, `mention`, `quoted`, plus
 schema-driven `label` (value after `Label:` on a line), `dictionary`
 (whole-word value list) and `regex` (with optional capture group).
 

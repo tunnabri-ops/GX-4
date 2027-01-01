@@ -243,6 +243,18 @@ test('impossible clock times are not extracted', () => {
   for (const e of r.extractions) assert.strictEqual(text.slice(e.start, e.end), e.value);
 });
 
+test('duration fields normalise to minutes', () => {
+  const text = 'Wait 45 minutes, then 2 hours, or 1.5 days at most.';
+  const r = core.extract(text, { name: 't', fields: [{ name: 'waits', type: 'duration', multiple: true }] });
+  assert.deepStrictEqual(r.record.waits, [
+    { amount: 45, unit: 'minute', minutes: 45 },
+    { amount: 2, unit: 'hour', minutes: 120 },
+    { amount: 1.5, unit: 'day', minutes: 2160 }
+  ]);
+  for (const e of r.extractions) assert.strictEqual(text.slice(e.start, e.end), e.value);
+  assert.ok(core.FIELD_TYPES.includes('duration'));
+});
+
 (async () => {
   for (const [name, fn] of queue) {
     try {
