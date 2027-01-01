@@ -118,12 +118,13 @@ const BUILTINS = {
     confidence: 0.92,
     find(text) {
       const out = [];
-      const re = /\b(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(am|pm)?\b/gi;
+      const re = /\b(\d{1,2}):(\d{2})(?::(\d{2}))?(?:\s*(am|pm))?\b/gi;
       let m;
       while ((m = re.exec(text)) !== null) {
         let h = +m[1];
         const min = +m[2];
-        if (min > 59 || h > 24) continue;
+        if (min > 59 || h > 24 || (m[3] && Number(m[3]) > 59)) continue;
+        if (h === 24 && (min !== 0 || (m[3] && Number(m[3]) !== 0))) continue;
         if (m[4]) {
           if (h < 1 || h > 12) continue;
           if (/pm/i.test(m[4]) && h !== 12) h += 12;
