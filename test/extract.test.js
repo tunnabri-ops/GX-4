@@ -239,7 +239,7 @@ test('url spans exclude trailing sentence punctuation', () => {
 test('impossible clock times are not extracted', () => {
   const text = 'from 24:30 to 10:20:99, but 24:00 and 9:05 pm are real';
   const r = core.extract(text, { name: 't', fields: [{ name: 'times', type: 'time', multiple: true }] });
-  assert.deepStrictEqual(r.record.times, ['24:00', '9:05 pm']);
+  assert.deepStrictEqual(r.record.times, ['24:00', '21:05']); // record holds normalised values
   for (const e of r.extractions) assert.strictEqual(text.slice(e.start, e.end), e.value);
 });
 
