@@ -229,6 +229,13 @@ test('HTTP studio API extracts, grounds and lists templates', async () => {
   }
 });
 
+test('url spans exclude trailing sentence punctuation', () => {
+  const text = 'See https://example.com/path. Or (https://example.com/a), then go.';
+  const r = core.extract(text, { name: 't', fields: [{ name: 'links', type: 'url', multiple: true }] });
+  assert.deepStrictEqual(r.record.links, ['https://example.com/path', 'https://example.com/a']);
+  for (const e of r.extractions) assert.strictEqual(text.slice(e.start, e.end), e.value);
+});
+
 (async () => {
   for (const [name, fn] of queue) {
     try {

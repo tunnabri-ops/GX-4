@@ -64,8 +64,16 @@ const BUILTINS = {
   url: {
     confidence: 0.97,
     find(text) {
-      return matchAll(text, /https?:\/\/[^\s<>"')\]]+/g,
-        (m) => m[0].replace(/[.,;:]+$/, ''));
+      const out = [];
+      const re = /https?:\/\/[^\s<>"')\]]+/g;
+      let m;
+      while ((m = re.exec(text)) !== null) {
+        // Sentence punctuation after a link is not part of the link, and
+        // the span must not claim it either.
+        const value = m[0].replace(/[.,;:!?]+$/, '');
+        out.push({ value, normalized: value, start: m.index, end: m.index + value.length });
+      }
+      return out;
     }
   },
   phone: {
